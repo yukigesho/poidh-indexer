@@ -33,6 +33,9 @@ export default createConfig({
     main: {
       id: 1,
       rpc: erpcTransport(1),
+      // Blocks arrive every 12s. 5s doesn't divide 12, so the delay varies by block
+      // instead of settling at one offset.
+      pollingInterval: 5_000,
     },
   },
   contracts: {
